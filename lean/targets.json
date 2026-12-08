@@ -9,5 +9,37 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-002305-C956-BinaryDigitSumReflectionComplexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $\\ell>4$, put $t_\\ell(i)=s_2(i)\\bmod\\ell$ for $i\\ge0$, where $s_2(i)$ is the number of ones in the binary expansion of $i$ and $s_2(0)=0$. For each length $n$, let $\\rho_{t_\\ell}(n)$ count the distinct contiguous length-$n$ factors of $t_\\ell$. Let $r_{t_\\ell}(n)$ count the classes of these occurring factors under the equivalence $v=u$ or $v=u^R$, where $u^R$ reverses the letters of $u$.\n\nDoes the equality\n$$r_{t_\\ell}(n)=\\rho_{t_\\ell}(n)$$\nhold for every integer $\\ell>4$ and every integer $n\\ge3$?",
+          "title": "Allouche et al.’s Question 62 on reflection complexity for binary digit sums modulo ℓ > 4",
+          "value": "The question asks whether, from length three onward, reversal merges any distinct occurring factors in the binary digit-sum family reduced modulo ℓ > 4."
+        },
+        "zh": {
+          "statement": "设整数 $\\ell>4$。对每个 $i\\ge0$，令 $t_\\ell(i)=s_2(i)\\bmod\\ell$，其中 $s_2(i)$ 是 $i$ 的二进制展开中 $1$ 的个数，且 $s_2(0)=0$。对每个长度 $n$，记 $\\rho_{t_\\ell}(n)$ 为 $t_\\ell$ 中不同的长度为 $n$ 的连续因子数。对这些实际出现的因子，若 $v=u$ 或 $v=u^R$，便视为等价，其中 $u^R$ 是将 $u$ 的字母次序反转所得的词。记 $r_{t_\\ell}(n)$ 为等价类数。\n\n对每个整数 $\\ell>4$ 和每个整数 $n\\ge3$，是否都有\n$$r_{t_\\ell}(n)=\\rho_{t_\\ell}(n)$$\n成立？",
+          "title": "Allouche 等第 62 问中的二进制数位和模 ℓ > 4 的反射复杂度",
+          "value": "这个问题考察在二进制数位和模 ℓ > 4 的序列中，从长度三起，反转是否会合并不同的实际出现因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Paul Allouche",
+          "John M. Campbell",
+          "Shuo Li",
+          "Jeffrey Shallit",
+          "Manon Stipulanti"
+        ],
+        "locator": "§9, Question 62 and the following paragraph, p. 31.",
+        "path": "README.md",
+        "prior_credit": "Allouche, Campbell, Shallit and Stipulanti gave the suggestion in v1 (2024). The v4 authors, including Shuo Li, retained it in 2025. The originating paragraph reports the stated equality for the binary digit sum modulo 3 at all lengths n ≥ 3.",
+        "revision": "c73b2684b85a79a794e95500456c6cb2089e5dba",
+        "sha256": "6247630438e51f0cacab8b9d2b900e0d6bfa0f74595a5f05c1cf1d4584dac8e5"
+      },
+      "state": "preparing",
+      "target_digest": "83c6b704d0dc5d9550634a8f5b659c969f64e91a30e3eb21687eb3db8e45d57e"
+    }
+  }
 }
