@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum for zero is zero. The index 31 has five ones and gives the zero letter when m = 5.",
+      "clause": "binary-digit-sum",
+      "conclusion": "Each letter is the residue of the number of binary ones, represented by its unique value from zero through m minus one.",
+      "definitions": "Binary digits are zero or one, so their sum counts the ones even though Nat.digits lists the least significant digit first.",
+      "dependencies": "Nat.digits computes base-two digits, List.sum counts their ones, and Nat.mod_lt places the residue in Fin m.",
+      "hypotheses": "The inequality m > 4 establishes positivity, which is required by Nat.mod_lt to obtain a letter in Fin m.",
+      "nonvacuity": "Each permitted modulus has valid letters at every index and the initial three letters are 0, 1 and 1.",
+      "quantifiers": "The word is defined at every nonnegative integer index i for each eligible modulus m.",
+      "scope_and_credit": "The passage after v4 Question 62 gives the base-two digit rule for the modulo-3 example and explicitly proposes other moduli greater than four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum target length n = 3 the set contains the prefix 011. The general definition also counts the empty factor once at n = 0.",
+      "clause": "factor-complexity",
+      "conclusion": "Finset.card counts each distinct occurring word once, which is the ordinary complexity ρ at this length.",
+      "definitions": "At start i the letter at relative index k is x (i + k). Finset.univ filtered by existence of an occurrence gives exactly the set of distinct factors.",
+      "dependencies": "The factor definition uses finite relative indices and natural addition, and the filter uses classical decidability of occurrence.",
+      "hypotheses": "The alphabet Fin m is finite and the word is defined at all natural-number indices, so every indicated contiguous factor exists.",
+      "nonvacuity": "Start zero witnesses membership of the length-n prefix for every admitted modulus and length.",
+      "quantifiers": "The finite candidate words range over Fin n → A. A word is retained whenever it occurs at some natural-number start index.",
+      "scope_and_credit": "The original paper defines factor complexity in the abstract and section 1 as the count of distinct contiguous factors of the specified length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Palindromes are singleton classes. The distinct occurring length-two factors 12 and 21 illustrate a doubleton outside the target length range.",
+      "clause": "reversal-classes",
+      "conclusion": "Nat.card counts the finite set of reflection classes. An occurrence without an occurring reverse contributes its singleton class.",
+      "definitions": "Fin.rev reverses the order of positions. The setoid on the subtype of occurring factors identifies v with u exactly when v is u or the reversal of u.",
+      "dependencies": "Fin.rev, the explicit Setoid proof, the finite subtype of the factor Finset and the quotient cardinality implement the two counts.",
+      "hypotheses": "Reversal is an involution on all words of length n, which gives an equivalence even after restriction to the occurring factors.",
+      "nonvacuity": "The class of the prefix exists at each length. Finiteness follows because the quotient is an image of the finite set of occurring factors.",
+      "quantifiers": "The equivalence relates pairs of actually occurring words of the same fixed length n, for every permitted modulus.",
+      "scope_and_credit": "Definitions 1 and 3 give ordinary reversal and counting classes of occurring factors. Theorem 9(a) characterizes equality by every reflected factor being a palindrome.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds admit m = 5 and n = 3. They exclude both m = 4 and n = 2.",
+      "clause": "universally-quantified-equality",
+      "conclusion": "The Lean equality has reflection complexity on the left and factor complexity on the right for every admitted pair of parameters.",
+      "definitions": "The local word t is the binary digit sum modulo m, r counts its reversal classes, and ρ counts its distinct occurring factors.",
+      "dependencies": "The equality uses only the frozen definitions. Theorem 9(a) supplies a mathematical way to check the equality through reflected factors.",
+      "hypotheses": "The strict bound 4 < m and the inclusive bound 3 ≤ n match the stated reading of the paragraph.",
+      "nonvacuity": "The permitted pair (5, 3) has a defined word and a nonempty factor language, and the domain allows arbitrarily large moduli and lengths.",
+      "quantifiers": "The universal binders cover each m > 4 and each n ≥ 3 independently. Constrained integers in both domains correspond exactly to the stated naturals.",
+      "scope_and_credit": "The paper states the equality at all n ≥ 3 for modulus three and suggests the analogous property for ℓ > 4. The latter is the recorded subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd716f590296aeb95cf56a883caff4f072f058e8b1b8845037a6ce78d09ebd90",
+  "repository": "lean4human/L4H-20261208-002305-C956-BinaryDigitSumReflectionComplexity",
+  "reviewer_operation": "site-review-hp9mHpjT4Jlad2hRTwLAZS62ZxtcfuR7yAw-gbsxxn0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph after v4 Question 62 first gives the binary digit-sum rule and the known identity for modulus three at every length n ≥ 3. It explicitly suggests the analogous property for ℓ > 4. Carrying over the equality and length bound captures the entire stated instance. The bilingual statements and Lean target agree on the sequence, all domains, ordinary and reflected counts, and the universally quantified equality. The broader question of other standard Thue–Morse generalizations is a separate request in the numbered question.",
+  "source_digest": "6247630438e51f0cacab8b9d2b900e0d6bfa0f74595a5f05c1cf1d4584dac8e5",
+  "target_id": "proposition"
+}
