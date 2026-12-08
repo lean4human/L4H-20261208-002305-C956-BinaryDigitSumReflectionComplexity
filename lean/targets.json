@@ -24,6 +24,30 @@
           "value": "这个问题考察在二进制数位和模 ℓ > 4 的序列中，从长度三起，反转是否会合并不同的实际出现因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The first permitted pair is ℓ = 5 and n = 3. The zero-index letter is zero. At n = 2, distinct factors 12 and 21 occur at starts 2 and 3 for each ℓ > 4 and are identified by reversal, so the length lower bound is substantive.",
+        "correspondence": {
+          "conclusion": "For every modulus and length in the stated ranges, reflection complexity equals ordinary factor complexity. The target poses the positive equality as the proposition to prove or refute.",
+          "correspondence": "Both localized statements and the Lean target use the same binary word, the same all-starts factor language, the same ordinary reversal and the same quantified equality.",
+          "definitions": "Section 1 defines factor complexity as the number of distinct contiguous factors. Definitions 1 and 3 define ordinary word reversal and the quotient count on occurring factors. The example after Question 62 defines the sequence by counting binary ones and reducing modulo the chosen integer.",
+          "hypotheses": "The modulus is an integer strictly greater than 4. The length bound n ≥ 3 is carried over from the immediately preceding modulo-3 identity by the phrase ‘a similar property’. The sequence starts at index zero.",
+          "reviewer": "site-review-hp9mHpjT4Jlad2hRTwLAZS62ZxtcfuR7yAw-gbsxxn0",
+          "scope": "The paragraph after Question 62 gives an explicit binary digit-sum instance of the broader Thue–Morse question. The modulo-3 equality is reported there as known. The proposed modulo-ℓ range is a historically open question in this source and the target claims the whole suggested range.",
+          "source_statement": "Allouche et al., arXiv:2406.09302v4, section 9, p. 31, Question 62 and the following paragraph. The corresponding first-version passage is v1, section 7, p. 32, Question 64 and its following paragraph."
+        },
+        "dependencies": "The frozen target elaborates with Lean 4.35.0 under --trust=0, with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. It uses Nat.digits, Fin.rev, Finset.filter and Nat.card. The printed axioms are propext, Classical.choice and Quot.sound.",
+        "domains": "Natural numbers model the constrained integers ℓ > 4 and n ≥ 3. The word uses all nonnegative indices and takes its values in Fin ℓ. The finite type Fin n → Fin ℓ contains all candidate words of length n.",
+        "evidence": {
+          "audit_sha256": "dea6098ed2113b39784812f81d55f2acc66c3c2cea2907b824603e2485657a29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd716f590296aeb95cf56a883caff4f072f058e8b1b8845037a6ce78d09ebd90"
+        },
+        "nonvacuity": "Each permitted pair has an actual word and a length-n prefix at start zero. The occurring factors are a nonempty finite set and their quotient is a nonempty finite type.",
+        "preparer": "site-publication-c73b2684b85a79a794e95500456c6cb2089e5dba",
+        "reviewer": "site-review-hp9mHpjT4Jlad2hRTwLAZS62ZxtcfuR7yAw-gbsxxn0",
+        "source_sha256": "6247630438e51f0cacab8b9d2b900e0d6bfa0f74595a5f05c1cf1d4584dac8e5",
+        "target_digest": "83c6b704d0dc5d9550634a8f5b659c969f64e91a30e3eb21687eb3db8e45d57e"
+      },
       "source": {
         "authors": [
           "Jean-Paul Allouche",
@@ -38,7 +62,7 @@
         "revision": "c73b2684b85a79a794e95500456c6cb2089e5dba",
         "sha256": "6247630438e51f0cacab8b9d2b900e0d6bfa0f74595a5f05c1cf1d4584dac8e5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83c6b704d0dc5d9550634a8f5b659c969f64e91a30e3eb21687eb3db8e45d57e"
     }
   }
